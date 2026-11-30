@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Focus Mode — Analytics &amp; Filters</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>YouTube Focus Mode</h1>
+      <p class="subtitle">Analytics &amp; Custom Filters</p>
+    </header>
+
+    <!-- Weekly Watch Time Chart -->
+    <section class="card">
+      <h2>Weekly Watch Time</h2>
+      <div class="chart-container">
+        <div class="chart" id="chart"></div>
+      </div>
+      <p class="chart-summary" id="chartSummary">Loading...</p>
+    </section>
+
+    <!-- Channel Blocklist -->
+    <section class="card">
+      <h2>Blocked Channels</h2>
+      <p class="card-desc">Videos from these channels will be hidden in feeds and search results.</p>
+      <div class="list-editor">
+        <div class="input-row">
+          <input type="text" id="channelInput" class="text-input" placeholder="Enter channel name..." />
+          <button id="addChannel" class="btn-add">Add</button>
+        </div>
+        <ul class="tag-list" id="channelList"></ul>
+      </div>
+    </section>
+
+    <!-- Keyword Blocklist -->
+    <section class="card">
+      <h2>Blocked Keywords</h2>
+      <p class="card-desc">Videos whose title or channel name contains these words will be hidden.</p>
+      <div class="list-editor">
+        <div class="input-row">
+          <input type="text" id="keywordInput" class="text-input" placeholder="Enter keyword..." />
+          <button id="addKeyword" class="btn-add">Add</button>
+        </div>
+        <ul class="tag-list" id="keywordList"></ul>
+      </div>
+    </section>
+
+    <!-- Focus Schedule -->
+    <section class="card">
+      <h2>Scheduled Focus Hours</h2>
+      <p class="card-desc">Automatically enable Focus Mode during these hours. Outside this window it turns off.</p>
+      <label class="row-inline">
+        <input type="checkbox" id="focusScheduleEnabled" />
+        <span>Enable scheduled focus</span>
+      </label>
+      <div class="schedule-fields" id="scheduleFields">
+        <div class="time-row">
+          <label>
+            <span class="field-label">Start</span>
+            <input type="time" id="focusStart" class="time-input" value="09:00" />
+          </label>
+          <label>
+            <span class="field-label">End</span>
+            <input type="time" id="focusEnd" class="time-input" value="17:00" />
+          </label>
+        </div>
+        <div class="days-row" id="daysRow">
+          <button class="day-btn" data-day="0">Sun</button>
+          <button class="day-btn active" data-day="1">Mon</button>
+          <button class="day-btn active" data-day="2">Tue</button>
+          <button class="day-btn active" data-day="3">Wed</button>
+          <button class="day-btn active" data-day="4">Thu</button>
+          <button class="day-btn active" data-day="5">Fri</button>
+          <button class="day-btn" data-day="6">Sat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Export / Import -->
+    <section class="card">
+      <h2>Backup &amp; Restore</h2>
+      <p class="card-desc">Export your settings as a JSON file or import a previous backup.</p>
+      <div class="btn-row">
+        <button id="exportBtn" class="btn-secondary">Export Settings</button>
+        <label class="btn-secondary btn-file">
+          Import Settings
+          <input type="file" id="importFile" accept=".json" hidden />
+        </label>
+      </div>
+      <span class="backup-status" id="backupStatus"></span>
+    </section>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

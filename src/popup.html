@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Focus Mode</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>YouTube Focus Mode</h1>
+        <p class="subtitle">Distraction-free viewing</p>
+      </div>
+      <label class="switch" title="Enable or disable all rules (Alt+F)">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Watch time stats -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat">
+        <span class="stat-label">Today</span>
+        <span class="stat-value" id="todayTime">0m</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-label">Limit</span>
+        <div class="limit-row">
+          <input type="number" id="dailyLimit" class="limit-input" min="0" max="1440" step="5" placeholder="off" />
+          <span class="stat-unit">min</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" id="controls">
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Ban YouTube Shorts</span>
+          <span class="desc">Removes Shorts shelves, tabs, and blocks /shorts URLs</span>
+        </div>
+        <input type="checkbox" id="banShorts" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Block Recommendations</span>
+          <span class="desc">Clears Home feed and algorithmic shelves</span>
+        </div>
+        <input type="checkbox" id="blockRecommendations" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Hide Related Videos</span>
+          <span class="desc">Removes watch sidebar, Up Next, and end screens</span>
+        </div>
+        <input type="checkbox" id="hideRelated" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Hide Comments &amp; Live Chat</span>
+          <span class="desc">Keeps only the active video and title in view</span>
+        </div>
+        <input type="checkbox" id="hideComments" />
+      </label>
+
+      <div class="section-label">Extra Focus</div>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Auto Theater Mode</span>
+          <span class="desc">Expands the video player on watch pages</span>
+        </div>
+        <input type="checkbox" id="autoTheater" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Grayscale Thumbnails</span>
+          <span class="desc">Desaturates thumbnails to reduce scrolling</span>
+        </div>
+        <input type="checkbox" id="grayscaleThumbnails" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Home → Subscriptions</span>
+          <span class="desc">Redirects youtube.com to your subs feed</span>
+        </div>
+        <input type="checkbox" id="redirectHomeToSubs" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Hide Notification Bell</span>
+          <span class="desc">Removes the notification icon and popups</span>
+        </div>
+        <input type="checkbox" id="hideNotifications" />
+      </label>
+
+      <label class="row">
+        <div class="label-group">
+          <span class="title">Disable Ambient Mode</span>
+          <span class="desc">Kills cinematic lighting behind the player</span>
+        </div>
+        <input type="checkbox" id="disableAmbientMode" />
+      </label>
+    </section>
+
+    <footer class="footer">
+      <a href="#" id="openOptions" class="options-link">📊 Analytics &amp; Filters →</a>
+      <span id="status">Changes apply immediately · <kbd>Alt+F</kbd> to toggle</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

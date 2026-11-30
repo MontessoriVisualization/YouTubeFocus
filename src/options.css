@@ -1,0 +1,314 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0a0a0e;
+  color: #f1f1f4;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #9b9ba7;
+  margin-top: 4px;
+}
+
+/* --- Cards --- */
+.card {
+  background: #13131a;
+  border: 1px solid #24242b;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 12px;
+  color: #9b9ba7;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+/* --- Chart --- */
+.chart-container {
+  padding: 8px 0 4px;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 140px;
+}
+
+.bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  min-height: 4px;
+  background: #ff3b30;
+  border-radius: 6px 6px 2px 2px;
+  transition: height 0.3s ease;
+}
+
+.bar.under-limit {
+  background: #34c759;
+}
+
+.bar-label {
+  font-size: 10px;
+  color: #7d7d89;
+}
+
+.bar-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f1f1f4;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-summary {
+  font-size: 12px;
+  color: #9b9ba7;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* --- List Editor (blocklist) --- */
+.list-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.text-input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #f1f1f4;
+  background: #0f0f12;
+  border: 1px solid #34343f;
+  border-radius: 8px;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: #ff3b30;
+}
+
+.text-input::placeholder {
+  color: #4a4a55;
+}
+
+.btn-add {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: #ff3b30;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-add:hover {
+  opacity: 0.85;
+}
+
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #f1f1f4;
+  background: #1e1e25;
+  border: 1px solid #34343f;
+  border-radius: 20px;
+}
+
+.tag .remove {
+  cursor: pointer;
+  color: #ff3b30;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tag .remove:hover {
+  color: #ff6961;
+}
+
+/* --- Schedule --- */
+.row-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.row-inline input[type="checkbox"] {
+  accent-color: #ff3b30;
+  width: 16px;
+  height: 16px;
+}
+
+.schedule-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.15s ease;
+}
+
+.schedule-fields.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.time-row {
+  display: flex;
+  gap: 16px;
+}
+
+.time-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7d7d89;
+}
+
+.time-input {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #f1f1f4;
+  background: #0f0f12;
+  border: 1px solid #34343f;
+  border-radius: 8px;
+  outline: none;
+  color-scheme: dark;
+}
+
+.time-input:focus {
+  border-color: #ff3b30;
+}
+
+.days-row {
+  display: flex;
+  gap: 6px;
+}
+
+.day-btn {
+  flex: 1;
+  padding: 7px 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  color: #7d7d89;
+  background: #0f0f12;
+  border: 1px solid #24242b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.day-btn:hover {
+  border-color: #34343f;
+}
+
+.day-btn.active {
+  color: #fff;
+  background: #ff3b30;
+  border-color: #ff3b30;
+}
+
+/* --- Backup buttons --- */
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-secondary {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f1f1f4;
+  background: #1e1e25;
+  border: 1px solid #34343f;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  text-align: center;
+}
+
+.btn-secondary:hover {
+  border-color: #ff3b30;
+}
+
+.btn-file {
+  display: inline-flex;
+  align-items: center;
+}
+
+.backup-status {
+  display: block;
+  font-size: 12px;
+  color: #34c759;
+  margin-top: 8px;
+  min-height: 18px;
+}
