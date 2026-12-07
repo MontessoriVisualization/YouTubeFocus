@@ -181,6 +181,7 @@
         enabled: true,
         blockRecommendations: true,
         hideRelated: true,
+        hidePlaylists: false,
         banShorts: true,
         hideComments: true,
         autoTheater: true,
@@ -201,7 +202,11 @@
       }
       chrome.storage.sync.set(merged);
     });
-    chrome.storage.local.set({ dailyLimitMinutes: 0 });
+    chrome.storage.local.get("dailyLimitMinutes", (localData) => {
+      if (localData.dailyLimitMinutes === undefined) {
+        chrome.storage.local.set({ dailyLimitMinutes: 0 });
+      }
+    });
     chrome.action.setBadgeText({ text: "" });
   });
 })();

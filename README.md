@@ -7,7 +7,8 @@ A Manifest V3 browser extension that keeps YouTube focused strictly on the video
 ### Core (v1)
 - **Ban YouTube Shorts** — Removes Shorts shelves, navigation links, channel tabs, and redirects any `/shorts` URL away immediately.
 - **Block Recommendations** — Clears the Home page recommendation grid, filter chips, and algorithmic feeds.
-- **Hide Related Videos** — Removes the watch-page sidebar, "Up Next" / autoplay suggestions, and end-screen video cards, centering the active player.
+- **Hide Related Videos** — Removes the watch-page sidebar, "Up Next" / autoplay suggestions, and end-screen video cards, centering the active player (while preserving your playlist queue when watching a playlist).
+- **Hide Playlists** — Separate toggle to hide the playlist queue panel on watch pages if you want an even cleaner player view.
 - **Hide Comments & Live Chat** — Strips comments section and live chat so only the video remains.
 
 ### New in v2

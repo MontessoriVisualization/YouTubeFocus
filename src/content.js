@@ -5,6 +5,7 @@
     enabled: true,
     blockRecommendations: true,
     hideRelated: true,
+    hidePlaylists: false,
     banShorts: true,
     hideComments: true,
     autoTheater: true,
@@ -17,10 +18,12 @@
   };
 
   let settings = { ...DEFAULT_SETTINGS };
+  let settingsLoaded = false;
 
   const CLASS_MAP = {
     blockRecommendations: "ytf-block-recommendations",
     hideRelated: "ytf-hide-related",
+    hidePlaylists: "ytf-hide-playlists",
     banShorts: "ytf-ban-shorts",
     hideComments: "ytf-hide-comments",
     grayscaleThumbnails: "ytf-grayscale-thumbs",
@@ -29,8 +32,27 @@
   };
 
   // ——————————————————————————————————————
-  //  Core class toggling
+  //  Core class toggling & playlist state
   // ——————————————————————————————————————
+
+  function updatePlaylistState() {
+    const root = document.documentElement;
+    if (!root) return;
+
+    const onWatch = window.location.pathname.startsWith("/watch");
+    if (!onWatch) {
+      root.classList.remove("ytf-in-playlist");
+      return;
+    }
+
+    const hasListParam = new URLSearchParams(window.location.search).has("list");
+    const hasPlaylistAttr = Boolean(document.querySelector("ytd-watch-flexy[playlist]"));
+    const hasVisiblePanel = Boolean(
+      document.querySelector("ytd-watch-flexy ytd-playlist-panel-renderer#playlist:not([hidden])")
+    );
+
+    root.classList.toggle("ytf-in-playlist", hasListParam || (hasPlaylistAttr && hasVisiblePanel));
+  }
 
   function applyClasses() {
     const root = document.documentElement;
@@ -38,6 +60,7 @@
     for (const [key, className] of Object.entries(CLASS_MAP)) {
       root.classList.toggle(className, Boolean(settings.enabled && settings[key]));
     }
+    updatePlaylistState();
   }
 
   // ——————————————————————————————————————
@@ -53,10 +76,13 @@
     }
   }
 
-  function enforceShortsBan() {
-    if (!settings.enabled || !settings.banShorts) return;
-    if (isShortsUrl(window.location.href)) {
-      window.location.replace("https://www.youtube.com/");
+  function enforceShortsBan(targetUrl = window.location.href) {
+    if (!settingsLoaded || !settings.enabled || !settings.banShorts) return;
+    if (isShortsUrl(targetUrl)) {
+      const dest = settings.redirectHomeToSubs
+        ? "https://www.youtube.com/feed/subscriptions"
+        : "https://www.youtube.com/";
+      window.location.replace(dest);
     }
   }
 
@@ -106,10 +132,24 @@
   //  Home → Subscriptions redirect
   // ——————————————————————————————————————
 
-  function redirectHomeToSubs() {
-    if (!settings.enabled || !settings.redirectHomeToSubs) return;
-    const path = window.location.pathname;
-    if (path === "/" || path === "/feed" || path === "/feed/") {
+  function isHomeUrl(urlString) {
+    try {
+      const url = new URL(urlString, window.location.origin);
+      const isYtHost =
+        url.hostname === "www.youtube.com" ||
+        url.hostname === "youtube.com" ||
+        url.hostname === "m.youtube.com";
+      if (!isYtHost) return false;
+      return url.pathname === "/" || url.pathname === "/feed" || url.pathname === "/feed/";
+    } catch {
+      const path = window.location.pathname;
+      return path === "/" || path === "/feed" || path === "/feed/";
+    }
+  }
+
+  function redirectHomeToSubs(targetUrl = window.location.href) {
+    if (!settingsLoaded || !settings.enabled || !settings.redirectHomeToSubs) return;
+    if (isHomeUrl(targetUrl)) {
       window.location.replace("https://www.youtube.com/feed/subscriptions");
     }
   }
@@ -264,14 +304,14 @@
   //  Initialization (runs at document_start)
   // ——————————————————————————————————————
 
+  // Apply CSS classes early to prevent visual flash; wait for storage before redirects
   applyClasses();
-  enforceShortsBan();
-  redirectHomeToSubs();
 
   if (typeof chrome !== "undefined" && chrome.storage?.sync) {
     chrome.storage.sync.get(DEFAULT_SETTINGS, (stored) => {
       if (chrome.runtime?.lastError) return;
       settings = { ...DEFAULT_SETTINGS, ...stored };
+      settingsLoaded = true;
       applyAll();
       startHeartbeat();
       checkTimeLimit();
@@ -284,6 +324,7 @@
           settings[key] = changes[key].newValue;
         }
       }
+      settingsLoaded = true;
       applyAll();
     });
   }
@@ -292,9 +333,14 @@
   //  SPA navigation & mutation observer
   // ——————————————————————————————————————
 
-  window.addEventListener("yt-navigate-start", () => {
-    enforceShortsBan();
-    redirectHomeToSubs();
+  window.addEventListener("yt-navigate-start", (event) => {
+    const rawUrl =
+      event?.detail?.url ||
+      event?.detail?.endpoint?.commandMetadata?.webCommandMetadata?.url;
+    if (!rawUrl) return;
+    const nextUrl = new URL(rawUrl, window.location.origin).href;
+    enforceShortsBan(nextUrl);
+    redirectHomeToSubs(nextUrl);
   }, true);
 
   window.addEventListener("yt-navigate-finish", () => {
@@ -305,14 +351,28 @@
   window.addEventListener("popstate", () => {
     enforceShortsBan();
     redirectHomeToSubs();
+    updatePlaylistState();
   }, true);
 
   document.addEventListener("click", (event) => {
-    if (!settings.enabled || !settings.banShorts) return;
+    if (!settingsLoaded || !settings.enabled) return;
     const anchor = event.target?.closest?.("a[href]");
-    if (anchor && isShortsUrl(anchor.href)) {
+    if (!anchor) return;
+
+    if (settings.banShorts && isShortsUrl(anchor.href)) {
       event.preventDefault();
       event.stopPropagation();
+      return;
+    }
+
+    if (settings.redirectHomeToSubs && isHomeUrl(anchor.href)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (window.location.pathname !== "/feed/subscriptions") {
+        window.location.assign("https://www.youtube.com/feed/subscriptions");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
   }, true);
 
@@ -321,6 +381,8 @@
     if (window.location.href !== lastUrl) {
       lastUrl = window.location.href;
       applyAll();
+    } else {
+      updatePlaylistState();
     }
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {

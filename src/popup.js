@@ -5,6 +5,7 @@
     enabled: true,
     blockRecommendations: true,
     hideRelated: true,
+    hidePlaylists: false,
     banShorts: true,
     hideComments: true,
     autoTheater: true,

@@ -46,8 +46,6 @@ html.ytf-block-recommendations ytd-browse[page-subtype="home"]::after {
 }
 
 /* --- Hide Related Videos & End-Screen Suggestions --- */
-html.ytf-hide-related ytd-watch-flexy #secondary,
-html.ytf-hide-related ytd-watch-flexy #secondary-inner,
 html.ytf-hide-related ytd-watch-flexy #related,
 html.ytf-hide-related ytd-watch-next-secondary-results-renderer,
 html.ytf-hide-related .ytp-endscreen-content,
@@ -61,11 +59,27 @@ html.ytf-hide-related ytd-merch-shelf-renderer {
   display: none !important;
 }
 
-html.ytf-hide-related ytd-watch-flexy:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy {
+/* --- Hide Playlist Queue Panel --- */
+html.ytf-hide-playlists ytd-watch-flexy #playlist,
+html.ytf-hide-playlists ytd-watch-flexy ytd-playlist-panel-renderer {
+  display: none !important;
+}
+
+/* Hide entire sidebar & center player unless viewing an active playlist with playlists allowed */
+html.ytf-hide-related:not(.ytf-in-playlist) ytd-watch-flexy #secondary,
+html.ytf-hide-related:not(.ytf-in-playlist) ytd-watch-flexy #secondary-inner,
+html.ytf-hide-related.ytf-hide-playlists ytd-watch-flexy #secondary,
+html.ytf-hide-related.ytf-hide-playlists ytd-watch-flexy #secondary-inner {
+  display: none !important;
+}
+
+html.ytf-hide-related:not(.ytf-in-playlist) ytd-watch-flexy:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy,
+html.ytf-hide-related.ytf-hide-playlists ytd-watch-flexy:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy {
   justify-content: center !important;
 }
 
-html.ytf-hide-related ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy {
+html.ytf-hide-related:not(.ytf-in-playlist) ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy,
+html.ytf-hide-related.ytf-hide-playlists ytd-watch-flexy:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy {
   max-width: 1120px !important;
   margin-left: auto !important;
   margin-right: auto !important;
